@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Sage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pure-white: #ffffff;
+            --soft-gray: #f9f9f9;
+            --rose-red: #d10000;
+            --deep-black: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--pure-white);
+            color: var(--deep-black);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Falling Roses Container */
+        #rose-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .petal {
+            position: absolute;
+            background-color: var(--rose-red);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 5px rgba(209, 0, 0, 0.2));
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Scroll Sections */
+        section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .premium-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 50px 30px;
+            border-radius: 2px; /* Sharp professional edges */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-black);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 40px;
+            height: 1px;
+            background: var(--rose-red);
+            margin: 20px auto;
+        }
+
+        /* Interaction Buttons */
+        .btn-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 16px;
+            background: white;
+            color: var(--deep-black);
+            border: 1px solid #ddd;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button.primary {
+            background: var(--deep-black);
+            color: white;
+            border: none;
+        }
+
+        #final-message {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="rose-container"></div>
+
+    <section>
+        <div class="reveal premium-card active">
+            <h1>Sage.</h1>
+            <div class="divider"></div>
+            <p>I wanted to create something as elegant and pure as the way I see you.</p>
+            <div class="scroll-hint">Scroll Slowly</div>
+        </div>
+    </section>
+
+    <section>
+        <div class="reveal premium-card">
+            <h2 style="font-family: 'Playfair Display'; margin-bottom: 15px;">The Reason</h2>
+            <p>In a world full of noise, you are the only one I truly want to listen to. Every moment with you feels like a breath of fresh air.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="reveal premium-card">
+            <h2 style="font-family: 'Playfair Display'; font-size: 1.8rem;">Will you be my girlfriend?</h2>
+            
+            <div class="btn-box" id="btn-container">
+                <button class="primary" onclick="accept()">Yes</button>
+                <button onclick="accept()">Always Yes</button>
+            </div>
+
+            <div id="final-message">
+                <p style="color: var(--rose-red); font-weight: 600;">You've made me the happiest person alive.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;">I'll see you Sunday at 4 PM. ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Generate Falling Rose Petals
+        const container = document.getElementById('rose-container');
+        for (let i = 0; i < 30; i++) {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            
+            // Randomize size, position, and speed
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            
+            container.appendChild(petal);
+        }
+
+        // Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function accept() {
+            document.getElementById('btn-container').style.display = 'none';
+            document.getElementById('final-message').style.display = 'block';
+            // Subtle background change on acceptance
+            document.body.style.backgroundColor = "#fffafa";
+        }
+    </script>
+</body>
+</html>
